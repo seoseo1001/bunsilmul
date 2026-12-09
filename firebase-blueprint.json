@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "LostItem": {
+      "title": "LostItem",
+      "description": "A lost-and-found item registered by an authenticated custodian.",
+      "type": "object",
+      "properties": {
+        "itemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Name of the lost item (물품명)"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Category of the lost item (분류)"
+        },
+        "foundLocation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Place where the item was found (발견 장소)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["보관중", "반환 완료"],
+          "description": "Custody status of the lost item"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the custodian who registered the item"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the record was last updated"
+        }
+      },
+      "required": [
+        "itemName",
+        "category",
+        "foundLocation",
+        "status",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/lostItems/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/LostItem"
+      },
+      "description": "Lost-and-found ledger items scoped to their registering custodian."
+    }
+  }
+}

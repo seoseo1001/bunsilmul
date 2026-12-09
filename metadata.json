@@ -1,0 +1,6 @@
+{
+  "name": "분실물 보관 대장 및 기한 계산기",
+  "description": "Firebase Firestore 기반 분실물 등록·반환 관리 및 보관 기한·이관 대상 계산기 (GitHub Pages 단일 HTML 배포 지원)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
