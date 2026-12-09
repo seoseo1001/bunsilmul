@@ -8,6 +8,13 @@
       name="description"
       content="Firebase Firestore 기반 분실물 등록·반환 관리 및 보관 기한·이관 대상 계산기"
     />
+    <meta property="og:title" content="분실물 보관 대장 및 기한 계산기" />
+    <meta
+      property="og:description"
+      content="Firebase Firestore 기반 분실물 등록·반환 관리 및 보관 기한·이관 대상 계산기"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -1233,7 +1240,7 @@
         runCalculation();
       });
 
-      // Default calculator dates and initial computation
+      document.getElementById('header-login-btn')?.addEventListener('click', handleLogin);
       foundDateInput.value = formatIsoOffset(-10);
       baseDateInput.value = formatIsoOffset(0);
       runCalculation();
